@@ -110,12 +110,15 @@ that redacted artifact and show that the payer's ETH balance remained zero.
   no USDG spent.
 - Dedicated payer: `0x65eefc6C304e132dCeeFC8818F1D0D23d8a781A3`
 - Dedicated relayer: `0x1bC2eFB3f34e962b9A975d1fbeE28B5257DE1845`
-- Live payment: pending funding—`0.01 USDG` to the payer (and no ETH to the
-  payer) plus a small ETH balance for the relayer.
-- Nomad hand-in: pending the live transaction hash and service result.
-  `scripts/nomad.mjs` prepares the signed enter/submit API calls and defaults
-  to dry-run; set `CONFIRM_NOMAD=YES` only for the real POST. The payer wallet
-  must first be linked to a Nomad account.
+- Live payment: verified on Robinhood Chain in transaction
+  `0xd93c2e23bc3c833985683ee1258012b5aa5b801095978c6314a7fc63a814bd16`.
+  The payer held `0.010001 USDG` and exactly `0 ETH` before paying `0.01 USDG`;
+  afterward it held `0.000001 USDG` and still exactly `0 ETH`. The paid Stoa
+  example service returned HTTP `200` with a USDG trade brief and safety
+  verdict `ok`.
+- Nomad hand-in: `SUBMISSION.md` contains the repo, payment transaction, and
+  service result. `scripts/nomad.mjs` prepares the signed enter/submit API
+  calls and defaults to dry-run; set `CONFIRM_NOMAD=YES` only for the real POST.
 
 ## Configuration
 
