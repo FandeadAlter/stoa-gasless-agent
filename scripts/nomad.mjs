@@ -67,7 +67,7 @@ export async function main(argv = process.argv.slice(2)) {
     message = enterMessage(at);
   } else {
     if (!args.textFile) throw new Error("--text-file is required for submit");
-    text = await readFile(args.textFile, "utf8");
+    text = (await readFile(args.textFile, "utf8")).trim();
     if (!text.trim()) throw new Error("Submission text is empty");
     if (/TX_HASH|RESULT_NOTE|TODO/.test(text)) {
       throw new Error("Submission text still contains placeholders");
