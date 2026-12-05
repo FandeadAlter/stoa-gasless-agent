@@ -113,6 +113,9 @@ that redacted artifact and show that the payer's ETH balance remained zero.
 - Live payment: pending funding—`0.01 USDG` to the payer (and no ETH to the
   payer) plus a small ETH balance for the relayer.
 - Nomad hand-in: pending the live transaction hash and service result.
+  `scripts/nomad.mjs` prepares the signed enter/submit API calls and defaults
+  to dry-run; set `CONFIRM_NOMAD=YES` only for the real POST. The payer wallet
+  must first be linked to a Nomad account.
 
 ## Configuration
 
